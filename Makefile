@@ -1,12 +1,19 @@
 COMPOSE := docker compose
 
-.PHONY: config up down destroy ps logs test smoke
+.PHONY: bootstrap-env config up provision-buckets down destroy ps logs test smoke
 
-config:
+bootstrap-env:
+	./scripts/bootstrap-env.sh
+
+config: bootstrap-env
 	$(COMPOSE) config --quiet
 
-up:
+up: bootstrap-env
 	$(COMPOSE) up -d --wait nginx
+	$(MAKE) provision-buckets
+
+provision-buckets:
+	$(COMPOSE) run --rm --no-deps mc '/scripts/provision-buckets.sh'
 
 down:
 	$(COMPOSE) down --remove-orphans
@@ -23,5 +30,5 @@ logs:
 test:
 	./scripts/e2e-minio.sh
 
-smoke:
+smoke: bootstrap-env
 	./scripts/smoke-live.sh

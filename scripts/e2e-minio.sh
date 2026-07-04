@@ -46,6 +46,9 @@ ENV
 echo "Starting MinIO cluster..."
 docker compose --env-file "${ENV_FILE}" -f "${ROOT_DIR}/docker-compose.yml" -p "${PROJECT_NAME}" up -d --wait nginx
 
+echo "Provisioning buckets..."
+docker compose --env-file "${ENV_FILE}" -f "${ROOT_DIR}/docker-compose.yml" -p "${PROJECT_NAME}" run --rm --no-deps mc '/scripts/provision-buckets.sh'
+
 echo "Running S3 object workflow..."
 docker compose --env-file "${ENV_FILE}" -f "${ROOT_DIR}/docker-compose.yml" -p "${PROJECT_NAME}" run --rm --no-deps mc '
 set -eu

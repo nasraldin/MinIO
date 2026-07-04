@@ -11,39 +11,63 @@ The stack runs four MinIO nodes with two data volumes per node, plus an Nginx lo
 - `mc`: optional MinIO Client container used by the test scripts.
 - Docker named volumes: persistent data for each MinIO node and disk path.
 
-## Configuration
+## Quick Start
 
-Create a local `.env` file and set strong credentials:
+Clone the repository and run one command:
 
 ```bash
-cp .env.example .env
-openssl rand -hex 32
+make up
 ```
 
-Edit `.env` and set:
+`make up` creates `.env` from `.env.example` when needed, generates root credentials if they are blank, starts MinIO, and provisions all required buckets.
+
+S3 API: `http://localhost:9000`
+
+Console: `http://localhost:9001`
+
+## Configuration
+
+The bootstrap step keeps `.env` local and ignored by git. You can edit `.env` before or after the first run to customize:
 
 - `MINIO_ROOT_USER`
 - `MINIO_ROOT_PASSWORD`
 - `MINIO_SERVER_URL`
 - `MINIO_BROWSER_REDIRECT_URL`
+- `S3_PORT`
+- `CONSOLE_PORT`
+- GitLab and runner bucket names
 
 The committed `.env.example` pins image tags. For production, promote only versions you have tested, or replace tags with immutable digests.
+
+## Provisioned Buckets
+
+The stack provisions these buckets idempotently:
+
+- `gitlab-artifacts`
+- `gitlab-lfs`
+- `gitlab-uploads`
+- `gitlab-packages`
+- `gitlab-dependency-proxy`
+- `gitlab-terraform-state`
+- `gitlab-ci-secure-files`
+- `gitlab-pages`
+- `gitlab-external-diffs`
+- `gitlab-registry`
+- `runner-cache`
 
 ## Operations
 
 ```bash
+make bootstrap-env      # create or repair local .env
 make config   # validate rendered Compose configuration
-make up       # start the stack and wait for health checks
+make up       # bootstrap, start, and provision buckets
+make provision-buckets  # create required buckets idempotently
 make ps       # show service status
 make logs     # follow recent logs
 make smoke    # test the running stack
 make down     # stop containers, keep data volumes
 make destroy  # stop containers and remove data volumes
 ```
-
-S3 API: `http://localhost:9000`
-
-Console: `http://localhost:9001`
 
 ## Tests
 
