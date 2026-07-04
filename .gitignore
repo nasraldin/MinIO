@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+
+# Local data, certificates, and test scratch files.
+minio-data/
+certs/
+tmp/
+*.log
+.DS_Store
