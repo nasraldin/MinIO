@@ -5,18 +5,6 @@ MINIO_ENDPOINT="${MINIO_ENDPOINT:-http://nginx:9000}"
 : "${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}"
 : "${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}"
 
-GITLAB_OBJECT_BUCKET_ARTIFACTS="${GITLAB_OBJECT_BUCKET_ARTIFACTS:-gitlab-artifacts}"
-GITLAB_OBJECT_BUCKET_LFS="${GITLAB_OBJECT_BUCKET_LFS:-gitlab-lfs}"
-GITLAB_OBJECT_BUCKET_UPLOADS="${GITLAB_OBJECT_BUCKET_UPLOADS:-gitlab-uploads}"
-GITLAB_OBJECT_BUCKET_PACKAGES="${GITLAB_OBJECT_BUCKET_PACKAGES:-gitlab-packages}"
-GITLAB_OBJECT_BUCKET_DEPENDENCY_PROXY="${GITLAB_OBJECT_BUCKET_DEPENDENCY_PROXY:-gitlab-dependency-proxy}"
-GITLAB_OBJECT_BUCKET_TERRAFORM_STATE="${GITLAB_OBJECT_BUCKET_TERRAFORM_STATE:-gitlab-terraform-state}"
-GITLAB_OBJECT_BUCKET_CI_SECURE_FILES="${GITLAB_OBJECT_BUCKET_CI_SECURE_FILES:-gitlab-ci-secure-files}"
-GITLAB_OBJECT_BUCKET_PAGES="${GITLAB_OBJECT_BUCKET_PAGES:-gitlab-pages}"
-GITLAB_OBJECT_BUCKET_EXTERNAL_DIFFS="${GITLAB_OBJECT_BUCKET_EXTERNAL_DIFFS:-gitlab-external-diffs}"
-GITLAB_OBJECT_BUCKET_REGISTRY="${GITLAB_OBJECT_BUCKET_REGISTRY:-gitlab-registry}"
-RUNNER_CACHE_BUCKET="${RUNNER_CACHE_BUCKET:-runner-cache}"
-
 log() {
   printf '[minio-setup] %s\n' "$*"
 }
@@ -34,17 +22,17 @@ done
 log "MinIO is ready."
 
 for bucket in \
-  "${GITLAB_OBJECT_BUCKET_ARTIFACTS}" \
-  "${GITLAB_OBJECT_BUCKET_LFS}" \
-  "${GITLAB_OBJECT_BUCKET_UPLOADS}" \
-  "${GITLAB_OBJECT_BUCKET_PACKAGES}" \
-  "${GITLAB_OBJECT_BUCKET_DEPENDENCY_PROXY}" \
-  "${GITLAB_OBJECT_BUCKET_TERRAFORM_STATE}" \
-  "${GITLAB_OBJECT_BUCKET_CI_SECURE_FILES}" \
-  "${GITLAB_OBJECT_BUCKET_PAGES}" \
-  "${GITLAB_OBJECT_BUCKET_EXTERNAL_DIFFS}" \
-  "${GITLAB_OBJECT_BUCKET_REGISTRY}" \
-  "${RUNNER_CACHE_BUCKET}"
+  gitlab-artifacts \
+  gitlab-lfs \
+  gitlab-uploads \
+  gitlab-packages \
+  gitlab-dependency-proxy \
+  gitlab-terraform-state \
+  gitlab-ci-secure-files \
+  gitlab-pages \
+  gitlab-external-diffs \
+  gitlab-registry \
+  runner-cache
 do
   mc mb --ignore-existing "local/${bucket}" >/dev/null
   log "bucket '${bucket}' ready"

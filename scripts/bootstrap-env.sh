@@ -76,12 +76,16 @@ done <"${EXAMPLE_FILE}"
 root_user="$(get_value MINIO_ROOT_USER || true)"
 root_password="$(get_value MINIO_ROOT_PASSWORD || true)"
 
-if [[ -z "${root_user}" || "${root_user}" == "minioadmin" ]]; then
+if [[ -z "${root_user}" ]]; then
   set_key MINIO_ROOT_USER "minioadmin$(openssl rand -hex 4)"
+elif [[ "${root_user}" == "minioadmin" ]]; then
+  echo "Warning: MINIO_ROOT_USER uses MinIO's default username. Keeping existing .env value." >&2
 fi
 
-if [[ -z "${root_password}" || "${root_password}" == "minioadmin" ]]; then
+if [[ -z "${root_password}" ]]; then
   set_key MINIO_ROOT_PASSWORD "$(openssl rand -hex 32)"
+elif [[ "${root_password}" == "minioadmin" ]]; then
+  echo "Warning: MINIO_ROOT_PASSWORD uses MinIO's default password. Keeping existing .env value." >&2
 fi
 
 echo ".env is ready"

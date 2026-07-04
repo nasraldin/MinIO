@@ -106,10 +106,8 @@ services:
       - minio-net
     volumes:
       - ./scripts:/scripts:ro
-    env_file:
-      - .env
     environment:
-      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://nginx:9000}
+      MINIO_ENDPOINT: http://nginx:9000
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
     entrypoint:
